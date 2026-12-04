@@ -1,0 +1,47 @@
+groups:
+  - name: nastaran-crm-alerts
+    rules:
+      - alert: NastaranAppDown
+        expr: up{job="nastaran-crm"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "NASTARAN CRM application target is unreachable"
+          description: "Prometheus failed to scrape nastaran-crm /api/metrics for over 1 minute."
+
+      - alert: NastaranDatabaseNotReady
+        expr: nastaran_db_ready == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "NASTARAN CRM database readiness probe failed"
+          description: "PostgreSQL or SQLite AuthStore readiness gauge reports degraded state."
+
+      - alert: NastaranHighServerErrorRate
+        expr: sum(rate(nastaran_http_requests_total{status_class="5xx"}[5m])) > 0.05
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated 5xx error rate on NASTARAN CRM"
+          description: "5xx HTTP responses exceeded 0.05 req/s over 5 minutes."
+
+      - alert: NastaranAuthBruteForceSpike
+        expr: increase(nastaran_auth_failures_total[5m]) > 30
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spike in failed authentication attempts"
+          description: "Over 30 failed /api/auth attempts observed in the last 5 minutes."
+
+      - alert: NastaranSlowResponseLatencyP95
+        expr: histogram_quantile(0.95, sum(rate(nastaran_http_request_duration_ms_bucket[5m])) by (le)) > 1000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High P95 API response latency (>1000ms)"
+          description: "95th percentile response latency exceeded 1000ms for 5 minutes."

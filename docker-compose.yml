@@ -1,0 +1,182 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nastaran-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-nastaran_crm}
+      POSTGRES_USER: ${PGUSER:-nastaran_owner}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?PGPASSWORD must be configured in .env}
+      TZ: Asia/Tehran
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - nastaran_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-nastaran_owner} -d ${PGDATABASE:-nastaran_crm}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nastaran-migrate
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: ${PGDATABASE:-nastaran_crm}
+      PGUSER: ${PGUSER:-nastaran_owner}
+      PGPASSWORD: ${PGPASSWORD:?PGPASSWORD must be configured in .env}
+      PGSSLMODE: ${PGSSLMODE:-disable}
+    command: ["node", "server/cli/migrate.ts"]
+    networks:
+      - nastaran_internal
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nastaran-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      TZ: Asia/Tehran
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      ENFORCE_PROD_SECRETS: ${ENFORCE_PROD_SECRETS:-true}
+      SESSION_HMAC_KEY: ${SESSION_HMAC_KEY:?SESSION_HMAC_KEY must be configured in .env}
+      ADMIN_BOOTSTRAP_PASSCODE: ${ADMIN_BOOTSTRAP_PASSCODE:-}
+      NASTARAN_DB_PATH: /app/data/nastaran-auth.sqlite
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: ${PGDATABASE:-nastaran_crm}
+      PGUSER: ${PGUSER:-nastaran_owner}
+      PGPASSWORD: ${PGPASSWORD:?PGPASSWORD must be configured in .env}
+      PGSSLMODE: ${PGSSLMODE:-disable}
+      BACKUP_DIR: /var/backups/nastaran
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+      BACKUP_ENCRYPTION_KEY: ${BACKUP_ENCRYPTION_KEY:-}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+    volumes:
+      - auth_data:/app/data
+      - backup_data:/var/backups/nastaran
+    networks:
+      - nastaran_internal
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/api/health/ready || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "10"
+
+  backup:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nastaran-backup
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      TZ: Asia/Tehran
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      NASTARAN_DB_PATH: /app/data/nastaran-auth.sqlite
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: ${PGDATABASE:-nastaran_crm}
+      PGUSER: ${PGUSER:-nastaran_owner}
+      PGPASSWORD: ${PGPASSWORD:?PGPASSWORD must be configured in .env}
+      PGSSLMODE: ${PGSSLMODE:-disable}
+      BACKUP_DIR: /var/backups/nastaran
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+      BACKUP_ENCRYPTION_KEY: ${BACKUP_ENCRYPTION_KEY:-}
+      BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
+    volumes:
+      - auth_data:/app/data
+      - backup_data:/var/backups/nastaran
+      - ./deploy/scripts/backup-cron.sh:/usr/local/bin/backup-cron.sh:ro
+    entrypoint: ["/bin/sh", "/usr/local/bin/backup-cron.sh"]
+    networks:
+      - nastaran_internal
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: nastaran-nginx
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME:?DOMAIN_NAME must be configured in .env}
+      NGINX_ENVSUBST_FILTER: DOMAIN_NAME
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/nginx/ssl-params.conf:/etc/nginx/ssl-params.conf:ro
+      - ./deploy/nginx/templates:/etc/nginx/templates:ro
+      - ./deploy/nginx/certbot-www:/var/www/certbot
+      - letsencrypt_certs:/etc/letsencrypt:ro
+    networks:
+      - nastaran_internal
+      - nastaran_edge
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/nginx-health >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "10"
+
+volumes:
+  pg_data:
+  auth_data:
+  backup_data:
+  letsencrypt_certs:
+
+networks:
+  nastaran_internal:
+    driver: bridge
+    internal: true
+  nastaran_edge:
+    driver: bridge

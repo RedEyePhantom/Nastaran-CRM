@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Default Fallback Tokens (Admin Corporate Luxury) */
+    --bg-canvas: #f8f6f2;
+    --bg-surface: #ffffff;
+    --bg-surface-subtle: #f2efe9;
+    --bg-sidebar: #0f172a;
+    --bg-sidebar-hover: rgba(255, 255, 255, 0.08);
+    --bg-sidebar-active: rgba(180, 146, 90, 0.18);
+    --text-sidebar: #f8fafc;
+    --text-sidebar-muted: #94a3b8;
+
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+
+    --accent-primary: #1e293b;
+    --accent-primary-hover: #0f172a;
+    --accent-primary-contrast: #ffffff;
+    --accent-secondary: #b4925a;
+    --accent-soft: #f5efe3;
+
+    --border-subtle: #e6e1d8;
+    --border-strong: #cfc7b8;
+
+    --status-success: #15803d;
+    --status-success-bg: #eefaf2;
+    --status-warning: #b45309;
+    --status-warning-bg: #fef7e8;
+    --status-danger: #b91c1c;
+    --status-danger-bg: #fef2f2;
+    --status-info: #1d4ed8;
+    --status-info-bg: #eff6ff;
+
+    --shadow-surface: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-elevated: 0 16px 40px -12px rgba(15, 23, 42, 0.14);
+  }
+
+  /* Theme 1: Admin & Executive Management (Deep Navy, Charcoal, Warm Ivory, Champagne Gold) */
+  [data-theme="admin"] {
+    --bg-canvas: #f8f6f2;
+    --bg-surface: #ffffff;
+    --bg-surface-subtle: #f2efe9;
+    --bg-sidebar: #0f172a;
+    --bg-sidebar-hover: rgba(255, 255, 255, 0.08);
+    --bg-sidebar-active: rgba(180, 146, 90, 0.2);
+    --text-sidebar: #f8fafc;
+    --text-sidebar-muted: #94a3b8;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent-primary: #1e293b;
+    --accent-primary-hover: #0f172a;
+    --accent-primary-contrast: #ffffff;
+    --accent-secondary: #b4925a;
+    --accent-soft: #f5efe3;
+    --border-subtle: #e6e1d8;
+    --border-strong: #cfc7b8;
+  }
+
+  /* Theme 2: Counselor (Teal, Muted Blue, Soft Cream, Sage Green) */
+  [data-theme="counselor"] {
+    --bg-canvas: #faf8f4;
+    --bg-surface: #ffffff;
+    --bg-surface-subtle: #f0f4f2;
+    --bg-sidebar: #0d4a45;
+    --bg-sidebar-hover: rgba(255, 255, 255, 0.1);
+    --bg-sidebar-active: rgba(255, 255, 255, 0.18);
+    --text-sidebar: #f4fbf9;
+    --text-sidebar-muted: #a7d7d0;
+    --text-primary: #132a27;
+    --text-secondary: #345450;
+    --text-muted: #5c7874;
+    --accent-primary: #0f766e;
+    --accent-primary-hover: #115e59;
+    --accent-primary-contrast: #ffffff;
+    --accent-secondary: #3b6e8c;
+    --accent-soft: #e6f4f1;
+    --border-subtle: #dce6e3;
+    --border-strong: #b8ccc6;
+  }
+
+  /* Theme 3: Student (Sky Blue, Lavender, Coral, Soft Mint, Warm Yellow on Light Canvas) */
+  [data-theme="student"] {
+    --bg-canvas: #f6f9fc;
+    --bg-surface: #ffffff;
+    --bg-surface-subtle: #edf4fb;
+    --bg-sidebar: #ffffff;
+    --bg-sidebar-hover: #f1f5f9;
+    --bg-sidebar-active: #e0f2fe;
+    --text-sidebar: #0f172a;
+    --text-sidebar-muted: #64748b;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent-primary: #0284c7;
+    --accent-primary-hover: #0369a1;
+    --accent-primary-contrast: #ffffff;
+    --accent-secondary: #7c3aed;
+    --accent-soft: #e0f2fe;
+    --border-subtle: #dfe8f2;
+    --border-strong: #c2d5e8;
+  }
+
+  /* Theme 4: Parent (Soft Teal, Warm White, Muted Blue, Light Sage) */
+  [data-theme="parent"] {
+    --bg-canvas: #fcfbf8;
+    --bg-surface: #ffffff;
+    --bg-surface-subtle: #eff5f3;
+    --bg-sidebar: #f3f7f5;
+    --bg-sidebar-hover: #e6efec;
+    --bg-sidebar-active: #d9ebe5;
+    --text-sidebar: #143632;
+    --text-sidebar-muted: #44625d;
+    --text-primary: #143632;
+    --text-secondary: #3a5652;
+    --text-muted: #4d6965;
+    --accent-primary: #115e59;
+    --accent-primary-hover: #0f4c48;
+    --accent-primary-contrast: #ffffff;
+    --accent-secondary: #475569;
+    --accent-soft: #e6f3ef;
+    --border-subtle: #dfeae6;
+    --border-strong: #c1d6cf;
+  }
+
+  /* Theme 5: Finance (Dark Forest Green, Navy, Neutral Gray, Crisp White) */
+  [data-theme="finance"] {
+    --bg-canvas: #f4f6f8;
+    --bg-surface: #ffffff;
+    --bg-surface-subtle: #edf1f4;
+    --bg-sidebar: #0b291e;
+    --bg-sidebar-hover: rgba(255, 255, 255, 0.08);
+    --bg-sidebar-active: rgba(255, 255, 255, 0.16);
+    --text-sidebar: #f8fafc;
+    --text-sidebar-muted: #9eb7ad;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent-primary: #14532d;
+    --accent-primary-hover: #0e3d21;
+    --accent-primary-contrast: #ffffff;
+    --accent-secondary: #1e3a5f;
+    --accent-soft: #e9f5ee;
+    --border-subtle: #dce2e8;
+    --border-strong: #c0cad4;
+  }
+
+  /* Layered Dark Mode Palettes (Explicit elevation hierarchy, never flat pure black) */
+  [data-color-mode="dark"],
+  [data-theme="admin"][data-color-mode="dark"] {
+    --bg-canvas: #0b1120;
+    --bg-surface: #131c31;
+    --bg-surface-subtle: #1a2640;
+    --bg-sidebar: #080d1a;
+    --bg-sidebar-hover: rgba(255, 255, 255, 0.07);
+    --bg-sidebar-active: rgba(212, 175, 112, 0.2);
+    --text-sidebar: #f1f5f9;
+    --text-sidebar-muted: #94a3b8;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-primary: #d4af70;
+    --accent-primary-hover: #e2c188;
+    --accent-primary-contrast: #0b1120;
+    --accent-secondary: #60a5fa;
+    --accent-soft: rgba(212, 175, 112, 0.14);
+    --border-subtle: #25334d;
+    --border-strong: #374a6d;
+    --status-success: #4ade80;
+    --status-success-bg: rgba(22, 163, 74, 0.18);
+    --status-warning: #fbbf24;
+    --status-warning-bg: rgba(217, 119, 6, 0.2);
+    --status-danger: #f87171;
+    --status-danger-bg: rgba(220, 38, 38, 0.2);
+    --status-info: #60a5fa;
+    --status-info-bg: rgba(37, 99, 235, 0.2);
+    --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.32);
+    --shadow-elevated: 0 18px 42px -12px rgba(0, 0, 0, 0.65);
+  }
+
+  [data-theme="counselor"][data-color-mode="dark"] {
+    --bg-canvas: #0b1918;
+    --bg-surface: #122624;
+    --bg-surface-subtle: #18322f;
+    --bg-sidebar: #081312;
+    --bg-sidebar-hover: rgba(255, 255, 255, 0.08);
+    --bg-sidebar-active: rgba(45, 212, 191, 0.18);
+    --text-sidebar: #f0fdfa;
+    --text-sidebar-muted: #99c2bc;
+    --text-primary: #f0fdfa;
+    --text-secondary: #cce6e1;
+    --text-muted: #94b8b2;
+    --accent-primary: #2dd4bf;
+    --accent-primary-hover: #5eead4;
+    --accent-primary-contrast: #06211e;
+    --accent-secondary: #7dd3fc;
+    --accent-soft: rgba(45, 212, 191, 0.14);
+    --border-subtle: #23423e;
+    --border-strong: #335c57;
+  }
+
+  [data-theme="student"][data-color-mode="dark"] {
+    --bg-canvas: #0e1726;
+    --bg-surface: #152238;
+    --bg-surface-subtle: #1d2d47;
+    --bg-sidebar: #101b2d;
+    --bg-sidebar-hover: rgba(255, 255, 255, 0.07);
+    --bg-sidebar-active: rgba(56, 189, 248, 0.18);
+    --text-sidebar: #f8fafc;
+    --text-sidebar-muted: #94a3b8;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-primary: #38bdf8;
+    --accent-primary-hover: #7dd3fc;
+    --accent-primary-contrast: #082f49;
+    --accent-secondary: #a78bfa;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --border-subtle: #253654;
+    --border-strong: #364d73;
+  }
+
+  [data-theme="parent"][data-color-mode="dark"] {
+    --bg-canvas: #0e1a18;
+    --bg-surface: #152522;
+    --bg-surface-subtle: #1d312d;
+    --bg-sidebar: #101f1c;
+    --bg-sidebar-hover: rgba(255, 255, 255, 0.07);
+    --bg-sidebar-active: rgba(94, 234, 212, 0.16);
+    --text-sidebar: #f0fdfa;
+    --text-sidebar-muted: #9ec0b9;
+    --text-primary: #f0fdfa;
+    --text-secondary: #cfe5e0;
+    --text-muted: #9ebcb5;
+    --accent-primary: #5eead4;
+    --accent-primary-hover: #99f6e4;
+    --accent-primary-contrast: #0a2924;
+    --accent-secondary: #94a3b8;
+    --accent-soft: rgba(94, 234, 212, 0.14);
+    --border-subtle: #253e39;
+    --border-strong: #375750;
+  }
+
+  [data-theme="finance"][data-color-mode="dark"] {
+    --bg-canvas: #0a1712;
+    --bg-surface: #11231c;
+    --bg-surface-subtle: #173026;
+    --bg-sidebar: #07110d;
+    --bg-sidebar-hover: rgba(255, 255, 255, 0.08);
+    --bg-sidebar-active: rgba(74, 222, 128, 0.16);
+    --text-sidebar: #f8fafc;
+    --text-sidebar-muted: #9db8ae;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #9eb7ad;
+    --accent-primary: #4ade80;
+    --accent-primary-hover: #86efac;
+    --accent-primary-contrast: #052e16;
+    --accent-secondary: #60a5fa;
+    --accent-soft: rgba(74, 222, 128, 0.14);
+    --border-subtle: #223c32;
+    --border-strong: #325749;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.75;
+  }
+
+  h1, h2, h3, h4 {
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

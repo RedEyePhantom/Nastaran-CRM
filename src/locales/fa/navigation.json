@@ -1,0 +1,42 @@
+{
+  "roles": {
+    "admin": "مدیر کل سامانه",
+    "supervisor": "ناظر آموزشی",
+    "counselor": "مشاور تحصیلی",
+    "student": "دانش‌آموز",
+    "parent": "ولی دانش‌آموز",
+    "finance": "کارشناس مالی"
+  },
+  "themes": {
+    "admin": "مدیریت و راهبری",
+    "counselor": "مشاوره و پیگیری",
+    "student": "پرتال دانش‌آموز",
+    "parent": "پرتال خانواده",
+    "finance": "مالی و قراردادها"
+  },
+  "nav": {
+    "overview": "پیشخوان اصلی",
+    "students": "پرونده دانش‌آموزان",
+    "counselors": "مشاوران و ظرفیت",
+    "planning": "برنامه‌ریزی درسی",
+    "studyReports": "گزارش‌های مطالعه",
+    "exams": "آزمون‌ها و تراز",
+    "counseling": "تماس‌ها و جلسات",
+    "finance": "قراردادها و شهریه",
+    "staff": "مدیریت حساب‌ها و دسترسی",
+    "reports": "گزارش‌ها و خروجی",
+    "settings": "گزارش‌های ممیزی و امنیت",
+    "uiShowcase": "سامانه طراحی و اجزا"
+  },
+  "sections": {
+    "workspace": "میز کار اختصاصی",
+    "foundation": "ابزارهای پایه"
+  },
+  "actions": {
+    "changePassword": "تغییر گذرواژه",
+    "colorMode": "حالت نمایش",
+    "colorModeLight": "حالت روشن",
+    "colorModeDark": "حالت تیره",
+    "colorModeSystem": "مطابق سیستم"
+  }
+}

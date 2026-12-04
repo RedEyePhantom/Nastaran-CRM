@@ -1,0 +1,220 @@
+{
+  "brandName": "مؤسسه آموزشی و مشاوره‌ای نسترن",
+  "title": "مرکز گزارش‌گیری تحلیلی و خروجی اسناد",
+  "subtitle": "تهیه گزارش‌های دقیق آموزشی، عملکرد مشاوران، آزمون‌ها، وضعیت مالی و داشبورد مدیریت با فیلتر تاریخ شمسی و خروجی استاندارد اکسل و پی‌دی‌اف",
+  "tabs": {
+    "management": "داشبورد مدیریتی",
+    "students": "گزارش دانش‌آموزان",
+    "counselors": "عملکرد مشاوران",
+    "study": "تحلیل مطالعات",
+    "exams": "تحلیل آزمون‌ها",
+    "finance": "گزارش‌های مالی"
+  },
+  "presets": {
+    "label": "بازه زمانی آماده",
+    "today": "امروز",
+    "current_month": "ماه جاری شمسی",
+    "last_30_days": "۳۰ روز گذشته",
+    "last_90_days": "۹۰ روز گذشته",
+    "current_year": "از ابتدای سال شمسی جاری",
+    "custom": "بازه دلخواه شمسی"
+  },
+  "filters": {
+    "jalaliFromLabel": "از تاریخ شمسی (مثلاً 1405-01-01)",
+    "jalaliToLabel": "تا تاریخ شمسی (مثلاً 1405-09-12)",
+    "studentLabel": "دانش‌آموز",
+    "allStudents": "همه دانش‌آموزان مجاز",
+    "counselorLabel": "مشاور",
+    "allCounselors": "همه مشاوران",
+    "gradeLabel": "پایه و گروه آزمایشی",
+    "allGrades": "همه پایه‌ها",
+    "subjectLabel": "درس تخصصی یا عمومی",
+    "allSubjects": "همه دروس",
+    "invoiceStatusLabel": "وضعیت صورت‌حساب",
+    "allInvoiceStatuses": "همه وضعیت‌ها",
+    "applyButton": "اعمال فیلتر و محاسبه گزارش",
+    "gregorianHint": "بازه معادل میلادی: {from} تا {to}",
+    "invalidJalaliFrom": "تاریخ شروع شمسی نامعتبر است. قالب استاندارد مانند ۱۴۰۵-۰۱-۰۱ وارد کنید.",
+    "invalidJalaliTo": "تاریخ پایان شمسی نامعتبر است. قالب استاندارد مانند ۱۴۰۵-۰۹-۱۲ وارد کنید.",
+    "invalidDateOrder": "تاریخ پایان نمی‌تواند پیش از تاریخ شروع باشد."
+  },
+  "exports": {
+    "excelButton": "خروجی اکسل (XLSX)",
+    "pdfButton": "خروجی پی‌دی‌اف (PDF)",
+    "exportingExcel": "در حال تولید فایل اکسل...",
+    "exportingPdf": "در حال تولید گزارش پی‌دی‌اف...",
+    "exportSuccess": "فایل گزارش با موفقیت آماده و بارگیری شد.",
+    "exportError": "در تولید یا دریافت فایل خروجی خطایی رخ داد.",
+    "summarySheetName": "خلاصه شاخص‌ها",
+    "detailsSheetName": "جدول داده‌ها",
+    "reportHeaderMeta": "بازه گزارش: از {from} تا {to}",
+    "generatedAtLabel": "زمان تهیه گزارش: {date}",
+    "preparedByLabel": "تهیه‌کننده: {name}",
+    "totalRowsLabel": "تعداد ردیف‌ها: {count}",
+    "kpiHeaderMetric": "شاخص کلیدی",
+    "kpiHeaderValue": "مقدار محاسبه‌شده",
+    "yes": "بله",
+    "no": "خیر",
+    "hoursUnit": "ساعت",
+    "minutesUnit": "دقیقه",
+    "tomanUnit": "تومان",
+    "percentSymbol": "٪"
+  },
+  "scopeNotice": {
+    "counselor": "داده‌های این گزارش بر پایه دسترسی مشاور، فقط شامل دانش‌آموزان تحت پوشش فعال و عملکرد شخصی شما است.",
+    "supervisor": "دسترسی ناظر آموزشی شامل گزارش‌های علمی، مطالعاتی و مشاوره‌ای است و اطلاعات مالی محرمانه مستثنی شده است.",
+    "finance": "بخش مالی به‌صورت ایزوله فعال است و تنها اسناد قراردادها، صورت‌حساب‌ها و وصولی‌ها در این میز نمایش داده می‌شوند.",
+    "forbidden": "حساب کاربری شما مجوز دسترسی به گزارش‌های مدیریتی را ندارد."
+  },
+  "emptyTitle": "در بازه و فیلتر انتخاب‌شده داده‌ای یافت نشد",
+  "emptyDescription": "بازه تاریخ شمسی یا فیلترهای دانش‌آموز، پایه و درس را تغییر دهید تا رکوردهای متناظر نمایش داده شوند.",
+  "management": {
+    "kpis": {
+      "totalStudents": "کل دانش‌آموزان ثبت‌شده",
+      "activeStudents": "دانش‌آموزان فعال",
+      "unassignedStudents": "بدون مشاور فعال",
+      "activeCounselors": "مشاوران فعال",
+      "counselorUtilization": "نرخ تکمیل ظرفیت مشاوران",
+      "periodStudyHours": "مجموع مطالعه دوره (ساعت)",
+      "periodAdherence": "میانگین تحقق مطالعه دوره",
+      "periodExamAvg": "میانگین درصد آزمون‌های دوره",
+      "periodInteractions": "تعاملات مشاوره در دوره",
+      "overdueFollowUps": "پیگیری‌های سررسیدگذشته"
+    },
+    "financeSnapshotTitle": "چکیده وضعیت مالی دوره (دسترسی ویژه مدیر کل)",
+    "financeSnapshotInvoiced": "صورت‌حساب‌های صادره دوره",
+    "financeSnapshotCollected": "وصولی تأییدشده دوره",
+    "financeSnapshotOutstanding": "کل مطالبات باز",
+    "financeSnapshotOverdue": "مطالبات سررسیدگذشته",
+    "financeSnapshotRate": "نرخ وصول دوره",
+    "chartTitle": "مقایسه ساعات مطالعه و درصد آزمون به تفکیک پایه",
+    "columns": {
+      "grade": "پایه و رشته",
+      "track": "گروه آزمایشی",
+      "studentsCount": "تعداد دانش‌آموز",
+      "activeStudents": "دانش‌آموز فعال",
+      "studyHours": "مطالعه (ساعت)",
+      "avgCompletion": "میانگین تحقق",
+      "examsCount": "آزمون‌های ثبت‌شده",
+      "avgExamPct": "میانگین درصد آزمون",
+      "interactionsCount": "جلسات و تماس‌ها"
+    }
+  },
+  "students": {
+    "kpis": {
+      "totalStudents": "تعداد دانش‌آموزان گزارش",
+      "activeStudents": "پرونده‌های فعال",
+      "avgStudyHours": "میانگین مطالعه هر دانش‌آموز (ساعت)",
+      "avgCompletion": "میانگین تحقق برنامه",
+      "avgExamPct": "میانگین درصد آزمون‌ها",
+      "totalInteractions": "مجموع جلسات و تماس‌ها"
+    },
+    "columns": {
+      "studentCode": "کد دانش‌آموز",
+      "studentName": "نام دانش‌آموز",
+      "grade": "پایه و رشته",
+      "status": "وضعیت ثبت‌نام",
+      "counselor": "مشاور تخصیص‌یافته",
+      "studyHours": "ساعت مطالعه",
+      "sessionsCount": "تعداد گزارش",
+      "avgCompletion": "میانگین تحقق",
+      "examsCount": "تعداد آزمون",
+      "avgExamPct": "میانگین درصد",
+      "bestTScore": "بالاترین تراز",
+      "interactions": "تعاملات مشاوره"
+    },
+    "unassigned": "تخصیص‌نیافته"
+  },
+  "counselors": {
+    "kpis": {
+      "totalCounselors": "تعداد مشاوران گزارش",
+      "totalAssigned": "دانش‌آموزان تحت پوشش",
+      "totalCapacity": "ظرفیت کل مشاوره",
+      "utilization": "ضریب اشغال ظرفیت",
+      "totalInteractions": "مجموع جلسات و تماس‌ها",
+      "followUpRate": "نرخ انجام پیگیری‌ها"
+    },
+    "columns": {
+      "counselorName": "نام مشاور",
+      "track": "رشته تخصصی",
+      "status": "وضعیت حساب",
+      "activeStudents": "دانش‌آموز فعال",
+      "maxCapacity": "سقف ظرفیت",
+      "utilization": "درصد اشغال",
+      "studyPlans": "برنامه هفتگی دوره",
+      "reviewedLogs": "گزارش بررسی‌شده",
+      "interactions": "کل تعاملات",
+      "parentMeetings": "جلسه اولیا",
+      "followUpRate": "تحقق پیگیری"
+    }
+  },
+  "study": {
+    "kpis": {
+      "plannedHours": "ساعات برنامه‌ریزی‌شده",
+      "actualHours": "ساعات مطالعه واقعی",
+      "adherence": "نرخ پایبندی به برنامه",
+      "completedTests": "مجموع تست‌های حل‌شده",
+      "avgCompletion": "میانگین درصد تحقق",
+      "avgQuality": "میانگین کیفیت (از ۵)"
+    },
+    "chartTitle": "توزیع ساعات مطالعه واقعی در برابر برنامه به تفکیک درس",
+    "columns": {
+      "studentCode": "کد دانش‌آموز",
+      "studentName": "نام دانش‌آموز",
+      "subject": "درس",
+      "plannedHours": "ساعت هدف",
+      "actualHours": "ساعت واقعی",
+      "adherence": "پایبندی",
+      "completedTests": "تست حل‌شده",
+      "logsCount": "تعداد گزارش",
+      "avgCompletion": "تحقق میانگین",
+      "avgQuality": "کیفیت (از ۵)"
+    }
+  },
+  "exams": {
+    "kpis": {
+      "examsCount": "تعداد آزمون‌های دوره",
+      "scoresCount": "تعداد کارنامه و نمرات",
+      "avgPercentage": "میانگین درصد کل",
+      "highestTScore": "بالاترین تراز ثبت‌شده",
+      "weakFlagsCount": "موارد نیازمند تقویت"
+    },
+    "chartTitle": "میانگین درصد نمرات در آزمون‌های برگزارشده",
+    "overallSubject": "نتیجه کل آزمون",
+    "columns": {
+      "examDate": "تاریخ آزمون",
+      "examTitle": "عنوان آزمون",
+      "studentCode": "کد دانش‌آموز",
+      "studentName": "نام دانش‌آموز",
+      "grade": "پایه",
+      "subject": "درس / کل",
+      "percentage": "درصد",
+      "tScore": "تراز",
+      "cohortRank": "رتبه هم‌تراز",
+      "weakFlag": "نیازمند تقویت"
+    }
+  },
+  "finance": {
+    "kpis": {
+      "contractedNet": "مجموع قراردادهای دوره (تومان)",
+      "invoicedTotal": "صورت‌حساب‌های صادره دوره (تومان)",
+      "collectedTotal": "وصولی تأییدشده دوره (تومان)",
+      "outstandingTotal": "مانده مطالبات باز (تومان)",
+      "overdueAmount": "مطالبات سررسیدگذشته (تومان)",
+      "collectionRate": "نرخ وصول دوره"
+    },
+    "paymentMethodsTitle": "تفکیک وصولی دوره بر اساس روش پرداخت",
+    "columns": {
+      "invoiceNumber": "شماره صورت‌حساب",
+      "contractNumber": "شماره قرارداد",
+      "studentCode": "کد دانش‌آموز",
+      "studentName": "نام دانش‌آموز",
+      "issuedDate": "تاریخ صدور",
+      "dueDate": "تاریخ سررسید",
+      "status": "وضعیت",
+      "totalDue": "مبلغ صورت‌حساب (تومان)",
+      "paidAmount": "پرداختی تأییدشده (تومان)",
+      "remaining": "مانده (تومان)"
+    }
+  }
+}

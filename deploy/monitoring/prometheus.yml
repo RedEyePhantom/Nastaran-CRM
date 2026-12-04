@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: nastaran-crm
+    metrics_path: /api/metrics
+    scheme: http
+    # Uncomment and configure bearer_token when METRICS_TOKEN is enabled:
+    # authorization:
+    #   type: Bearer
+    #   credentials: "<METRICS_TOKEN_PLACEHOLDER>"
+    static_configs:
+      - targets:
+          - app:3000
